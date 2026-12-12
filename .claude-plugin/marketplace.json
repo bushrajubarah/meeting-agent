@@ -8,7 +8,7 @@
     {
       "name": "meeting-agent",
       "source": "./meeting-agent",
-      "description": "يحوّل تسجيل أي اجتماع إلى محضر Word بالعربي. By Bushra Jubarah."
+      "description": "يحوّل تسجيل أي اجتماع إلى تقرير Word بالعربي. By Bushra Jubarah."
     }
   ],
   "description": "إيجنتات جاهزة بالعربي. By Bushra Jubarah."
