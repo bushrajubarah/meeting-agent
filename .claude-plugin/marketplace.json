@@ -1,0 +1,15 @@
+{
+  "name": "bushra-agents",
+  "owner": {
+    "name": "Bushra Jubarah",
+    "email": "bushra@bushrajubarah.com"
+  },
+  "plugins": [
+    {
+      "name": "meeting-agent",
+      "source": "./meeting-agent",
+      "description": "يحوّل تسجيل أي اجتماع إلى محضر Word بالعربي. By Bushra Jubarah."
+    }
+  ],
+  "description": "إيجنتات جاهزة بالعربي. By Bushra Jubarah."
+}
