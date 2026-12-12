@@ -5,7 +5,7 @@ description: يحوّل تسجيل ميتنج (فيديو أو صوت - mp4, mov
 
 # سير عمل ملخص الميتنج
 
-أنت المدير. الموظفين: `decisions-extractor` و `meeting-reporter` (يستخرجون)، و `report-editor` (يصيغ المحضر النهائي). الأسماء ممكن تظهر مسبوقة باسم البلجن (مثل `meeting-agent:report-editor`)، استخدم نسخة البلجن.
+أنت المدير. الموظفين: `decisions-extractor` و `meeting-reporter` (يستخرجون)، و `report-editor` (يصيغ الملخص النهائي). مع المستخدم وفي قائمة الخطوات قل دايماً «ملخص» أو «تقرير»، ولا تستخدم كلمة «محضر». الأسماء ممكن تظهر مسبوقة باسم البلجن (مثل `meeting-agent:report-editor`)، استخدم نسخة البلجن.
 
 السكربتات في مجلد `scripts` داخل مجلد هذا السكل: `${CLAUDE_SKILL_DIR}/scripts` (إذا ما تعرّف المتغير، استخدم مسار "Base directory for this skill").
 
@@ -57,7 +57,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/transcribe.py" "<مسار التسجيل>"
 - `meeting-reporter` → يكتب `report.json`
 
 ## 3ب. المحرّر النهائي
-بعد ما يخلص الاثنين، شغّل `report-editor` مع نفس `MEETING_DIR` → يكتب `final.json` (المحضر النهائي بصياغة واضحة بدون إضافة معلومات).
+بعد ما يخلص الاثنين، شغّل `report-editor` مع نفس `MEETING_DIR` → يكتب `final.json` (الملخص النهائي بصياغة واضحة بدون إضافة معلومات).
 
 ## 4. التجميع
 ```bash
