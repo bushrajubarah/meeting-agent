@@ -1,7 +1,7 @@
 # Meeting Agent
 **By Bushra Jubarah, Creative AI Motion Designer**
 
-يحوّل تسجيل أي اجتماع (فيديو أو صوت) إلى محضر Word بالعربي: ملخص، قرارات، مهام، ومواعيد.
+يحوّل تسجيل أي اجتماع (فيديو أو صوت) إلى تقرير Word بالعربي: ملخص، قرارات، مهام، ومواعيد.
 
 ## المتطلبات
 جهاز ماك أو ويندوز (دعم ويندوز تجريبي)، تطبيق Claude مع Claude Code، ومفتاح Gemini من https://aistudio.google.com/apikey
