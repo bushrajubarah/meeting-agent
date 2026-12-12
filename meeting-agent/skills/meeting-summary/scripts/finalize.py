@@ -27,7 +27,7 @@ NA = "غير محدد"
 def load_json(path, default):
     if not os.path.exists(path):
         return default
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         raw = f.read().strip()
     raw = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.I | re.M).strip()
     return json.loads(raw) if raw else default
@@ -35,7 +35,8 @@ def load_json(path, default):
 
 def safe(name):
     name = re.sub(r'[\\/:*?"<>|\n\r\t]+', " ", str(name)).strip(" .")
-    return name[:80] or "اجتماع"
+    limit = 45 if workspace.WINDOWS else 80  # Windows paths stop at 260 characters
+    return name[:limit].strip(" .") or "اجتماع"
 
 
 def normalize(report, decisions):
@@ -317,7 +318,7 @@ def main():
         shutil.move(mdir, dest)
 
     inbox = os.path.join(ROOT, "01_recordings")
-    if recording and os.path.isfile(recording) and os.path.dirname(recording) == inbox:
+    if recording and os.path.isfile(recording) and os.path.samefile(os.path.dirname(recording), inbox):
         done = os.path.join(inbox, "done")
         os.makedirs(done, exist_ok=True)
         shutil.move(recording, os.path.join(done, os.path.basename(recording)))

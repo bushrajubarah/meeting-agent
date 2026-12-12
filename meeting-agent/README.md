@@ -4,10 +4,12 @@
 يحوّل تسجيل أي اجتماع (فيديو أو صوت) إلى محضر Word بالعربي: ملخص، قرارات، مهام، ومواعيد.
 
 ## المتطلبات
-جهاز ماك، تطبيق Claude مع Claude Code، ومفتاح Gemini من https://aistudio.google.com/apikey
+جهاز ماك أو ويندوز (دعم ويندوز تجريبي)، تطبيق Claude مع Claude Code، ومفتاح Gemini من https://aistudio.google.com/apikey
+
+على ويندوز ثبّت Python أول من https://www.python.org/downloads وفعّل خيار Add to PATH.
 
 ## مهم
-يشتغل في تطبيق Claude على الماك، من تبويب **Code** وجلسة **Local**. ما يشتغل من الشات العادي أو Cowork، لأنها تمنع الاتصال بـ Gemini.
+يشتغل في تطبيق Claude على الكمبيوتر، من تبويب **Code** وجلسة **Local**. ما يشتغل من الشات العادي أو Cowork، لأنها تمنع الاتصال بـ Gemini.
 
 ## التثبيت
 في تطبيق Claude: **Customize ← Plugins ← Add ← Add marketplace ← Add from a repository**، واكتب `bushrajubarah/meeting-agent`، وبعدها ثبّت meeting-agent.
