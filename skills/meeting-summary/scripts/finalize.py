@@ -110,7 +110,7 @@ def build_blocks(r, date):
     if r["pending"]:
         b.append(("h", "نقاط معلّقة"))
         b += [("p", "• " + x) for x in r["pending"]]
-    return b
+    return [x for x in b if not (x[0] == "meta" and x[1].endswith(": " + NA))]  # skip unknown client/project
 
 
 def from_final(final, decisions_raw):
@@ -151,7 +151,7 @@ def coverage(final, report_raw):
 def write_log(path, decisions_raw, report_raw, final=None):
     """Verification log: editing record, task coverage, and transcript evidence."""
     out = ["# سجل التحقق", "",
-           "هذا الملف للمراجعة فقط: ما غيّره المحرّر، والتأكد أن كل مهمة مستخرجة موجودة في التقرير، والدليل من التفريغ.", ""]
+           "هذا الملف للمراجعة فقط: ما غيّره المحرّر، والتأكد أن كل مهمة مستخرجة موجودة في التقرير، والدليل من نص الاجتماع.", ""]
     if final:
         rep = report_raw[0] if isinstance(report_raw, list) and report_raw else report_raw
         src_tasks = (rep or {}).get("المهام") or []
@@ -306,7 +306,7 @@ def main():
     if missing:
         print("WARNING: tasks not covered by the final report: %s" % missing)
 
-    client = "Uncategorized" if r["client"] == NA else safe(r["client"])
+    client = "Uncategorized" if r["client"] == NA else safe(r["client"].replace("(مرجّح)", "").strip())
     dest = os.path.join(ROOT, "02_outputs", client, "%s - %s" % (date, safe(r["title"])))
     n = 2
     base = dest
