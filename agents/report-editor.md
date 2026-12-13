@@ -83,6 +83,6 @@ Write valid JSON (UTF-8, no Markdown fences) to `final.json` in the same meeting
 }
 ```
 
-Copy اسم_العميل، اسم_المشروع، عنوان_الاجتماع from report.json (you may tighten the title).
+Copy اسم_العميل، اسم_المشروع، عنوان_الاجتماع from report.json (you may tighten the title). Keep "(مرجّح)" if it is there, and do not change a filled client or project to "غير محدد".
 سجل_التحرير is not shown in the Word report; it goes to the verification log.
 Then reply with one line: how many decisions, tasks, dates, and open points you wrote.
