@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "meeting-agent",
-      "source": "./meeting-agent",
+      "source": "./",
       "description": "يحوّل تسجيل أي اجتماع إلى تقرير Word بالعربي. By Bushra Jubarah."
     }
   ],
