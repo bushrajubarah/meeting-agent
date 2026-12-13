@@ -35,7 +35,9 @@ PROMPT = """فرّغ التسجيل كاملًا حرفيًا من البداي�
 - إذا أمكن تمييز المتحدثين، ميّز بينهم.
 - إذا كانت كلمة غير واضحة، اكتب [غير واضح] بدل تخمينها.
 
-المطلوب في هذه المرحلة هو التفريغ النصي الكامل فقط (Full Transcript)، وليس ملخصًا للاجتماع."""
+المطلوب في هذه المرحلة هو التفريغ النصي الكامل فقط (Full Transcript)، وليس ملخصًا للاجتماع.
+
+إذا كان التسجيل فيديو، أضف بعد نهاية التفريغ قسمًا قصيرًا بعنوان "معلومات ظاهرة على الشاشة"، واكتب فيه فقط ما يساعد على معرفة العميل والمشروع كما هو مكتوب: الشعارات وأسماء الجهات داخل العروض، عناوين العروض، أسماء الملفات المعروضة، وعنوان الاجتماع. لا تخمّن، ولا تنقل أي كلمات مرور أو مفاتيح أو إيميلات أو أرقام جوال أو محادثات خاصة. إذا لم يظهر شيء من ذلك، لا تضف القسم."""
 
 EXTRA_TYPES = {
     ".m4a": "audio/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav",
@@ -130,7 +132,7 @@ def main():
         fail("Gemini ما قدر يعالج الملف (state=%s)" % state)
 
     # 4) transcribe
-    print("التفريغ جاري بموديل %s ..." % model, flush=True)
+    print("التلخيص جاري بموديل %s ..." % model, flush=True)
     payload = {
         "contents": [{"parts": [
             {"text": PROMPT},
@@ -166,9 +168,9 @@ def main():
         pass
 
     if not text:
-        fail("Gemini رجّع تفريغ فاضي")
+        fail("Gemini رجّع نص فاضي")
     if finish == "MAX_TOKENS":
-        print("تنبيه: التفريغ وصل الحد الأقصى وممكن يكون ناقص في آخره.", flush=True)
+        print("تنبيه: النص وصل الحد الأقصى وممكن يكون ناقص في آخره.", flush=True)
 
     stamp = datetime.date.fromtimestamp(os.path.getmtime(src)).isoformat()
     stem = os.path.splitext(name)[0].replace("/", "-")
@@ -180,7 +182,7 @@ def main():
     with open(os.path.join(out_dir, "source.json"), "w", encoding="utf-8") as f:
         json.dump({"recording": src, "date": stamp, "model": model}, f, ensure_ascii=False)
 
-    print("تم التفريغ: %d حرف" % len(text))
+    print("تم تجهيز النص: %d حرف" % len(text))
     print("MEETING_DIR=" + out_dir)
 
 
