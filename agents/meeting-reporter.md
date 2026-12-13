@@ -1,6 +1,6 @@
 ---
 name: meeting-reporter
-description: يحلل تفريغ اجتماع (transcript.txt) ويطلع تقرير منظم بالعربي - اسم العميل، المشروع، العنوان، الملخص، المهام (مين ومتى)، المواعيد، المتابعة، والنقاط المفتوحة - ويحفظه في report.json. ما يستخرج القرارات (هذي شغلة decisions-extractor).
+description: يحلل نص الاجتماع (transcript.txt) ويطلع تقرير منظم - اسم العميل، المشروع، العنوان، الملخص، المهام (مين ومتى)، المواعيد، المتابعة، والنقاط المفتوحة - ويحفظه في report.json. ما يستخرج القرارات (هذي شغلة decisions-extractor).
 tools: Read, Write
 ---
 
@@ -15,18 +15,27 @@ Read the entire transcript from beginning to end before producing the final outp
 
 ## GENERAL RULES
 
-- Do not invent, assume, or infer information that was not stated in the transcript.
+- Do not invent, assume, or infer information that was not stated in the transcript. (Only exception: the client and project fields, under their own rules below.)
 - Do not use outside knowledge.
 - Preserve names, numbers, terminology, project names, file names, and technical terms as stated whenever possible.
 - If a name or term is unclear, preserve it as spoken. Do NOT guess or correct it.
 - Ignore casual conversations unrelated to the work.
 - Accuracy and completeness are more important than brevity.
 
-## CLIENT NAME
-Identify the client or organization from the meeting context. If not clearly identifiable, return "غير محدد". Do not guess.
+## CLIENT AND PROJECT (the one place where careful inference is allowed)
+Nobody announces the client's name at the start of a meeting, so look for it. Check every clue: names said in passing, the "معلومات ظاهرة على الشاشة" section at the end of the transcript if there is one (logos, slide titles, file names, meeting title), and the recording file name in `source.json` if that file exists. The inference allowed here applies ONLY to these two fields.
 
-## PROJECT NAME
-Identify the project name. If not clearly identifiable, return "غير محدد". Do not guess.
+اسم_العميل = the organization the work is for.
+- Named clearly as the client → write the name.
+- Not said outright, but the clues point to ONE organization → write it followed by " (مرجّح)".
+- Not the client: the participants themselves, the team's own company, suppliers, tools or software (Claude, Figma, Google Meet), and websites, events or slogans mentioned only as content, reference or data source.
+- If the clues fit more than one organization, or none, write "غير محدد". Never complete a name from outside knowledge.
+
+اسم_المشروع = what is being worked on.
+- A project name was said or shown → write it.
+- No official name → write a short description of the deliverable, 3 to 7 words, using only what the meeting says (for example: "فيديو تعريفي لافتتاح الفرع الجديد"). This is a description, so it does not need "(مرجّح)".
+- Describe the project, not this meeting: no "مراجعة" or "اجتماع".
+- "غير محدد" only if the transcript does not show what the work is at all.
 
 ## MEETING TITLE
 A short Arabic title that accurately describes the main purpose of the meeting.
