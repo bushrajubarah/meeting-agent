@@ -7,7 +7,8 @@ Gemini key live outside it: in the current folder if it already holds
 Holds everything that differs between macOS and Windows.
 
 Run directly to check the connection and create the folder: prints NET=blocked
-and stops if Gemini is unreachable, else WORKSPACE=... and KEY=ok|missing.
+and stops if Gemini is unreachable, else WORKSPACE=..., RECORDINGS=..., ENV_FILE=...,
+CREATED=yes|no (yes: the folder was just made) and KEY=ok|missing.
   --open-key              open the .env file and the Gemini key page
   --open-recordings       open the recordings folder
   --deliver <FINAL_DIR>   copy the Word report to the Desktop: DESKTOP_FILE=...
@@ -133,9 +134,13 @@ def main(args):
     if not online():
         print("NET=blocked")
         return
+    created = not os.path.isdir(os.path.join(find(), "01_recordings"))
     root = prepare()
     key = load_env(root).get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     print("WORKSPACE=" + root)
+    print("RECORDINGS=" + os.path.join(root, "01_recordings"))
+    print("ENV_FILE=" + os.path.join(root, ".env"))
+    print("CREATED=" + ("yes" if created else "no"))
     print("KEY=" + ("ok" if key else "missing"))
 
 
