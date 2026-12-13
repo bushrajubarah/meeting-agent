@@ -1,6 +1,6 @@
 {
   "name": "meeting-agent",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "يحوّل تسجيل أي اجتماع (فيديو أو صوت) إلى تقرير Word: ملخص، قرارات، مهام، ومواعيد. By Bushra Jubarah.",
   "author": {
     "name": "Bushra Jubarah",
